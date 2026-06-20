@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithm Checkpoint</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f4f4f4;
+        line-height: 1.6;
+    }
+
+    .container{
+        max-width: 1000px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1{
+        text-align: center;
+        color: #2c3e50;
+    }
+
+    h2{
+        color: #2980b9;
+        border-bottom: 2px solid #2980b9;
+        padding-bottom: 5px;
+    }
+
+    pre{
+        background: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow-x: auto;
+    }
+
+    .example{
+        background: #ecf0f1;
+        padding: 10px;
+        border-left: 5px solid #27ae60;
+        margin-bottom: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Checkpoint Assignment: Algorithms</h1>
+
+<!-- Problem 1 -->
+<h2>Problem 1: Sum of Distinct Elements Using Arrays</h2>
+
+<p><strong>Description:</strong> Given two sets of elements, find the sum of all distinct elements that appear in only one of the sets.</p>
+
+<div class="example">
+<strong>Example:</strong><br>
+Set 1 = [3, 1, 7, 9]<br>
+Set 2 = [2, 4, 1, 9, 3]<br>
+Distinct Elements = 7, 2, 4<br>
+Output = 13
+</div>
+
+<h3>Algorithm</h3>
+
+<pre>
+Algorithm DistinctSum
+
+Input:
+Set1 = [3,1,7,9]
+Set2 = [2,4,1,9,3]
+
+sum ← 0
+
+FOR i ← 0 TO length(Set1)-1 DO
+    found ← false
+
+    FOR j ← 0 TO length(Set2)-1 DO
+        IF Set1[i] = Set2[j] THEN
+            found ← true
+        ENDIF
+    ENDFOR
+
+    IF found = false THEN
+        sum ← sum + Set1[i]
+    ENDIF
+ENDFOR
+
+FOR i ← 0 TO length(Set2)-1 DO
+    found ← false
+
+    FOR j ← 0 TO length(Set1)-1 DO
+        IF Set2[i] = Set1[j] THEN
+            found ← true
+        ENDIF
+    ENDFOR
+
+    IF found = false THEN
+        sum ← sum + Set2[i]
+    ENDIF
+ENDFOR
+
+DISPLAY sum
+
+END
+</pre>
+
+<hr>
+
+<!-- Problem 2 -->
+<h2>Problem 2: Dot Product and Orthogonal Vectors</h2>
+
+<p>
+The dot product of two vectors is calculated by multiplying corresponding
+elements and adding the products.
+</p>
+
+<h3>Procedure: dot_product</h3>
+
+<pre>
+Procedure dot_product(v1, v2, n, ps)
+
+ps ← 0
+
+FOR i ← 0 TO n-1 DO
+    ps ← ps + (v1[i] * v2[i])
+ENDFOR
+
+End Procedure
+</pre>
+
+<h3>Algorithm to Determine Orthogonal Vectors</h3>
+
+<pre>
+Algorithm OrthogonalVectors
+
+Input number of pairs n
+
+FOR k ← 1 TO n DO
+
+    Read size m
+
+    Declare v1[m]
+    Declare v2[m]
+
+    Read elements of v1
+    Read elements of v2
+
+    Call dot_product(v1, v2, m, ps)
+
+    IF ps = 0 THEN
+        DISPLAY "Vectors are Orthogonal"
+    ELSE
+        DISPLAY "Vectors are Not Orthogonal"
+    ENDIF
+
+ENDFOR
+
+END
+</pre>
+
+<h3>Using a Function Instead of a Procedure</h3>
+
+<pre>
+Function dot_product(v1, v2, n)
+
+ps ← 0
+
+FOR i ← 0 TO n-1 DO
+    ps ← ps + (v1[i] * v2[i])
+ENDFOR
+
+RETURN ps
+
+End Function
+</pre>
+
+<h3>Modified Algorithm</h3>
+
+<pre>
+Algorithm OrthogonalVectors_Function
+
+Input number of pairs n
+
+FOR k ← 1 TO n DO
+
+    Read size m
+
+    Declare v1[m]
+    Declare v2[m]
+
+    Read elements of v1
+    Read elements of v2
+
+    ps ← dot_product(v1, v2, m)
+
+    IF ps = 0 THEN
+        DISPLAY "Vectors are Orthogonal"
+    ELSE
+        DISPLAY "Vectors are Not Orthogonal"
+    ENDIF
+
+ENDFOR
+
+END
+</pre>
+
+<h3>Example</h3>
+
+<div class="example">
+Vector 1 = [1, 2, 3]<br>
+Vector 2 = [4, -2, 0]<br><br>
+
+Dot Product = (1×4) + (2×-2) + (3×0)<br>
+Dot Product = 4 - 4 + 0 = 0<br><br>
+
+Result: The vectors are Orthogonal.
+</div>
+
+</div>
+
+</body>
+</html>
